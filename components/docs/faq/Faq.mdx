@@ -1,0 +1,15 @@
+# FAQ / Gotchas
+
+- **Why is the bundle/runtime heavy?** Because a real Next.js server runs in-process — that's the
+  feature, not a leak. You trade size for full Next.js fidelity.
+- **Can I use API routes / Server Actions?** Yes — they run on the in-process server bound to
+  `127.0.0.1`. Add your own auth to anything sensitive.
+- **Does `next/image` work?** Yes, with `images.unoptimized: true` (set in the template) because the
+  packaged app is read-only.
+- **My custom title-bar buttons show on the web build.** Gate them behind `useWindow().isAvailable`.
+- **`useShell` does nothing.** It's `mode: 'none'` by default. Set `shell.mode` to `'allowed'` (+
+  `allowedCommands`) or `'all'` in `registerNextOP`.
+- **`useSecureStore.setItem` throws.** OS encryption isn't available (e.g. no Linux keyring). Check
+  `isAvailable()` first.
+- **Windows packaging fails on symlink/winCodeSign.** Enable Developer Mode or run the terminal as
+  Administrator.

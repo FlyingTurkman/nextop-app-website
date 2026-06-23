@@ -1,0 +1,10 @@
+# Package Subpath Exports
+
+| Import | Provides |
+|--------|----------|
+| `nextop-app` | All renderer hooks (`useFs`, `useWindow`, `useMenu`, `useNotification`, `useShell`, `useClipboard`, `useSecureStore`) and their types. |
+| `nextop-app/main` | `registerNextOP`, `NextOPOptions`, `FsOptions`, `ShellOptions`, `FsAccessMode`, `ShellAccessMode`. Main-process only. |
+| `nextop-app/link` | `<Link>` component + `LinkProps`, `InternalWindowOptions`. |
+| `nextop-app/virtual-list` | `<VirtualList>` component. |
+
+`peerDependencies`: `next ^16.1.0`, `react >=18`, `react-dom >=18`.

@@ -1,0 +1,26 @@
+# IPC Channel Reference
+
+Framework channels handled by `registerNextOP`. (You normally use the hooks, not these directly.)
+User channels should use the `app:` prefix.
+
+| Channel | Kind | Used by | Payload → Result |
+|---------|------|---------|------------------|
+| `fs:readFile` | invoke | `useFs.readFile` | `(filePath)` → `string` |
+| `fs:writeFile` | invoke | `useFs.writeFile` | `(filePath, content)` → `true` |
+| `window:minimize` | invoke | `useWindow.minimize` | — |
+| `window:maximize` | invoke | `useWindow.maximize` | toggles maximize |
+| `window:close` | invoke | `useWindow.close` | — |
+| `window:isMaximized` | invoke | `useWindow.isMaximized` | → `boolean` |
+| `set-menu` | send | `useMenu.setMenu` | `(template)` |
+| `open-external` | send | `Link` / `window.nextop.openExternal` | `(url)` |
+| `show-notification` | send | `useNotification` | `({ title, body })` |
+| `shell-execute` | invoke | `useShell.execute` | `({ command, args })` → `ShellResult` |
+| `read-clipboard` | invoke | `useClipboard.readText` | `(type?)` → `string` |
+| `write-clipboard` | send | `useClipboard.writeText` | `({ text, type })` |
+| `secure-store:isAvailable` | invoke | `useSecureStore.isAvailable` | → `boolean` |
+| `secure-store:set` | invoke | `useSecureStore.setItem` | `(key, value)` → `true` |
+| `secure-store:get` | invoke | `useSecureStore.getItem` | `(key)` → `string \| null` |
+| `secure-store:remove` | invoke | `useSecureStore.removeItem` | `(key)` → `true` |
+| `secure-store:has` | invoke | `useSecureStore.hasItem` | `(key)` → `boolean` |
+| `secure-store:clear` | invoke | `useSecureStore.clear` | → `true` |
+| `open-internal-window` | send | `Link target="_blank"` | `(url, options?)` |

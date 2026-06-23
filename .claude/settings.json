@@ -1,0 +1,18 @@
+{
+  "permissions": {
+    "allow": [
+      "WebFetch(domain:github.com)",
+      "Bash(gh api *)",
+      "Bash(curl -s \"https://api.github.com/repos/FlyingTurkman/use-search-query-web\")",
+      "Bash(curl -s \"https://api.github.com/repos/FlyingTurkman/use-search-query-web/git/trees/main?recursive=1\")",
+      "Bash(curl -s \"https://api.github.com/repos/FlyingTurkman/use-search-query-web/git/trees/master?recursive=1\")",
+      "Bash(curl -s https://raw.githubusercontent.com/FlyingTurkman/use-search-query-web/master/components/docs/use-search-query/UseSearchQuery.mdx)",
+      "Bash(curl -s https://raw.githubusercontent.com/FlyingTurkman/use-search-query-web/master/app/%5BversionPath%5D/how-to-install/page.tsx)",
+      "PowerShell(npm install react-icons @next/mdx @mdx-js/loader @mdx-js/react @types/mdx prism-react-renderer 2>&1)",
+      "PowerShell(npx shadcn@latest add sidebar separator dropdown-menu tooltip sheet skeleton label select table card badge --yes --overwrite 2>&1)",
+      "PowerShell(npm run build 2>&1)",
+      "Bash(npx next *)",
+      "PowerShell(npm install remark-gfm 2>&1)"
+    ]
+  }
+}

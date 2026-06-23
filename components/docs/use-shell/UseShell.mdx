@@ -1,0 +1,33 @@
+# useShell
+
+Run an OS executable with an explicit argument array. Disabled by default (`shell.mode: 'none'`).
+
+```ts
+const { execute } = useShell()
+```
+
+| Member | Type |
+|--------|------|
+| `execute` | `(command: string, args?: string[]) => Promise<ShellResult>` |
+
+```ts
+type ShellResult = {
+  success: boolean
+  stdout: string
+  stderr: string
+  error: string | null
+}
+```
+
+```tsx
+import { useShell } from 'nextop-app'
+
+const { execute } = useShell()
+const result = await execute('git', ['--version'])
+if (result.success) console.log(result.stdout)
+```
+
+**Security:** uses `spawn(command, args, { shell: false })` — arguments are never interpreted by a
+shell, so shell injection is impossible. Whether a command runs at all depends on `shell.mode`,
+`shell.allowedCommands`, and `shell.requireConsent` (see the [Security Model](./security)). With
+`requireConsent: true` (default), each call shows a native confirmation dialog.

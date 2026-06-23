@@ -1,0 +1,27 @@
+# `window.desktop` Typing
+
+Provided globally by the package (`index.d.ts`):
+
+```ts
+interface Window {
+  desktop: {
+    fs?: {
+      readFile: (filePath: string) => Promise<string>
+      writeFile: (filePath: string, content: string) => Promise<boolean>
+    }
+    window?: {
+      minimize(): void
+      maximize(): void
+      close(): void
+      unmaximize(): void
+      isMaximized(): Promise<boolean>
+    }
+    menu?: {
+      menu: NextopAppMenuItem[]
+      setMenu: (newMenu: NextopAppMenuItem[]) => void
+    }
+  }
+  // also exposed by preload:
+  // nextop: { openExternal: (url: string) => void }
+}
+```
