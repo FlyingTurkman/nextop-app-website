@@ -21,12 +21,13 @@ import {
   SidebarMenuItem,
 } from "@/components/ui/sidebar"
 import { Separator } from "@/components/ui/separator"
+import { Badge } from "@/components/ui/badge"
 import {
   getLatestVersion,
   getVersionByVersionPath,
   versions,
 } from "@/lib/src/versions"
-import { navGroups } from "@/lib/src/nav"
+import { getMinVersionLabel, isNavItemAvailable, navGroups } from "@/lib/src/nav"
 
 export default function LayoutSidebar() {
   const pathname = usePathname()
@@ -98,6 +99,28 @@ export default function LayoutSidebar() {
                     item.href === ""
                       ? pathname === base
                       : pathname === href
+                  const available = version
+                    ? isNavItemAvailable(item, version.id)
+                    : true
+
+                  if (!available) {
+                    const minVersion = getMinVersionLabel(item)
+                    return (
+                      <SidebarMenuItem key={item.title}>
+                        <div className="flex flex-col gap-1">
+                          <SidebarMenuButton disabled className="cursor-not-allowed">
+                            {item.title}
+                          </SidebarMenuButton>
+                          {minVersion ? (
+                            <Badge variant="outline" className="ml-2 w-fit text-[10px]">
+                              Requires v{minVersion}+
+                            </Badge>
+                          ) : null}
+                        </div>
+                      </SidebarMenuItem>
+                    )
+                  }
+
                   return (
                     <SidebarMenuItem key={item.title}>
                       <SidebarMenuButton asChild isActive={isActive}>

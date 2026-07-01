@@ -1,9 +1,13 @@
 // Documentation navigation map. `href` is the sub-path appended after `/<versionPath>`.
 // Shared by the sidebar and the docs index page so they never drift.
 
+import { versions } from "@/lib/src/versions"
+
 export type NavItem = {
   title: string
   href: string
+  // Version `id` this item was introduced in. Omitted = available since the first version.
+  sinceVersionId?: number
 }
 
 export type NavGroup = {
@@ -37,7 +41,12 @@ export const navGroups: NavGroup[] = [
       { title: "useClipboard", href: "/docs/use-clipboard" },
       { title: "useShell", href: "/docs/use-shell" },
       { title: "useSecureStore", href: "/docs/use-secure-store" },
+      { title: "useSocket", href: "/docs/use-socket", sinceVersionId: 1 },
       { title: "useMenu", href: "/docs/use-menu" },
+      { title: "useDialog", href: "/docs/use-dialog", sinceVersionId: 1 },
+      { title: "useTray", href: "/docs/use-tray", sinceVersionId: 1 },
+      { title: "useGlobalShortcut", href: "/docs/use-global-shortcut", sinceVersionId: 1 },
+      { title: "useStore", href: "/docs/use-store", sinceVersionId: 1 },
     ],
   },
   {
@@ -58,3 +67,14 @@ export const navGroups: NavGroup[] = [
     ],
   },
 ]
+
+// A version's `id` increases with release order (see lib/src/versions.ts), so a simple
+// numeric comparison tells us whether `item` shipped by the time `versionId` was released.
+export function isNavItemAvailable(item: NavItem, versionId: number): boolean {
+  return item.sinceVersionId === undefined || versionId >= item.sinceVersionId
+}
+
+export function getMinVersionLabel(item: NavItem): string | null {
+  if (item.sinceVersionId === undefined) return null
+  return versions.find((v) => v.id === item.sinceVersionId)?.name ?? null
+}
