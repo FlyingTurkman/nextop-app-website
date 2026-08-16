@@ -39,7 +39,7 @@ type Doc = {
   docPages: DocPage[]
 }
 
-// Version ids: 0 = 1.0.0, 1 = 1.1.0 (see lib/src/versions.ts).
+// Version ids: 0 = 1.0.0, 1 = 1.1.1 (see lib/src/versions.ts).
 // Docs unchanged between the two versions target both ids with the same component.
 const ALL = [0, 1]
 
