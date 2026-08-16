@@ -103,7 +103,7 @@ npm workspaces monorepo. Two published packages plus a live test app.
 contains an `app/` (Next.js App Router), an `electron/` entry layer (`main.ts`, `preload.ts`,
 `startNext.ts`, `types.d.ts`), `next.config.mjs` at the project root, Tailwind v4, and TypeScript.
 
-**Stack of a freshly scaffolded app:** Next.js 16, React 19, Tailwind CSS v4, Electron 39,
+**Stack of a freshly scaffolded app:** Next.js 16.3, React 19, Tailwind CSS v4, Electron 39,
 TypeScript 5, electron-builder 25.
 
 ---
@@ -709,7 +709,7 @@ import VirtualList from 'nextop-app/virtual-list'
 | `nextop-app/link` | `<Link>` component + `LinkProps`, `InternalWindowOptions`. |
 | `nextop-app/virtual-list` | `<VirtualList>` component. |
 
-`peerDependencies`: `next ^16.1.0`, `react >=18`, `react-dom >=18`.
+`peerDependencies`: `next ^16.3.1`, `react >=18`, `react-dom >=18`.
 
 ---
 
