@@ -1,0 +1,19 @@
+# Plugins
+
+```ts
+definePlugin({
+  name: 'my-plugin',
+  commands: { 'my-plugin:do': defineCommand({ capability: 'my-plugin:do', run: () => … }) },
+  requires: { main: ['my-plugin:do'] },   // warned at startup if the app didn't grant it
+  setup: async (ctx) => { … },            // after the main window loaded
+})
+```
+
+Register plugins under `plugins` in [`nextop.config.ts`](/2-0-0/docs/nextop-config). `nextop add <pkg>`
+installs a plugin and prints the registration snippet.
+
+- Plugin command names share one namespace with the app's commands (duplicates throw at startup).
+- `requires` lists the capabilities the plugin expects per window role; missing grants are warned
+  about at startup.
+- React hooks for a plugin ship in the plugin's own package (typically wrapping
+  `createCommandClient<typeof plugin.commands>()`).

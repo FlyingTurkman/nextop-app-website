@@ -1,0 +1,38 @@
+# What's new in 2.0
+
+2.0 adds a **framework-owned Electron layer** on top of everything in 1.x. You describe the app in
+`nextop.config.ts`, and `electron/main.ts` is a single `createApp(config)` call. Hooks, components
+and the security model from 1.x still apply.
+
+The 1.x setup ([`registerNextOP`](/2-0-0/docs/register-nextop)) remains supported for custom main processes.
+For the upgrade steps, see the migration guide (`MIGRATION.md`) in the
+[repository](https://github.com/FlyingTurkman/nextop-app).
+
+## Project layout
+
+```text
+nextop.config.ts        ← the app's description (window, security, commands, plugins, …)
+electron/main.ts        ← createApp(config) — nothing else
+electron/commands.ts    ← your typed native commands (optional)
+electron/assets/        ← icons
+app/                    ← Next.js App Router
+```
+
+## Highlights
+
+- **[`nextop.config.ts`](/2-0-0/docs/nextop-config)** — window, splash, single instance, deep-link protocols,
+  security, commands, plugins, auto-update and the Next server, in one file.
+- **[Typed commands](/2-0-0/docs/commands)** — native functions in the main process with schema-validated
+  input, capability checks and streaming events, called from the renderer or the server.
+- **[Server-side native access](/2-0-0/docs/server)** — the Next server runs in an Electron utility process;
+  `nextop-app/server` gives it clipboard, dialogs, notifications and a built-in SQLite database.
+- **[Capabilities](/2-0-0/docs/capabilities)** — every IPC channel belongs to a group, granted per window role.
+- **[Runtime](/2-0-0/docs/runtime)** — splash, window state restore, crash restart of the Next server.
+- **[Plugins](/2-0-0/docs/plugins)** — package commands and setup logic for reuse.
+- **New hooks & components** — [`useDeepLink`](/2-0-0/docs/use-deep-link), [`useUpdater`](/2-0-0/docs/use-updater),
+  [`<TitleBar>`](/2-0-0/docs/title-bar).
+- **CLI** — `nextop start`, `nextop doctor`, `nextop add`, and a watching `nextop dev`
+  ([CLI](/2-0-0/docs/cli)).
+- **[Testing](/2-0-0/docs/testing)** — `installMockDesktop()` for renderer tests.
+- **[Distribution](/2-0-0/docs/distribution)** — Win/Mac/Linux targets, Electron fuses and a GitHub release
+  workflow in the template.

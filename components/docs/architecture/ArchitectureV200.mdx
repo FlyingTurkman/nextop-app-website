@@ -1,0 +1,44 @@
+# Architecture
+
+In 2.0 the Electron layer is owned by the framework: `electron/main.ts` only calls
+`createApp(config)` with your [`nextop.config.ts`](/2-0-0/docs/nextop-config). The Next server runs in an
+Electron **utility process**, and the main process hosts the IPC handlers, windows and commands.
+
+```text
+┌─────────────────────────── Electron Main Process ───────────────────────────┐
+│                                                                              │
+│  createApp(config)                       ← from nextop.config.ts             │
+│    ├─ single-instance lock, deep links, splash                               │
+│    ├─ main BrowserWindow ({ contextIsolation, sandbox, nodeIntegration:false})│
+│    ├─ registerNextOP → ipcMain handlers (capability-checked per window role) │
+│    │     fs, shell, clipboard, notification, menu, window, secure-store,     │
+│    │     store, dialog, tray, shortcut, internal windows, commands, updater  │
+│    └─ navigation guards (will-navigate / setWindowOpenHandler)               │
+│                                                                              │
+└───────▲──────────────────────────────────────────────▲──────────────────────┘
+        │ contextBridge (preload)                        │ IPC (desktop.* / commands)
+        │ window.desktop / window.nextop                 │
+┌───────┴────────────────────────────┐   ┌─────────────┴────────────────────────┐
+│  Renderer (your Next.js app)       │   │  Utility process: Next.js server     │
+│  hooks, <Link>, <TitleBar>,        │◀──│  127.0.0.1:<port>, x-nextop-token    │
+│  createCommandClient()             │http│  nextop-app/server (desktop.*, db)  │
+└────────────────────────────────────┘   └──────────────────────────────────────┘
+```
+
+## Renderer ↔ main bridge
+
+- The preload exposes two globals via `contextBridge`:
+  - `window.desktop` — namespaced helpers (`window`, `fs`, `menu`) + a guarded generic
+    `ipcRenderer` (`send` / `on` / `invoke`).
+  - `window.nextop` — `{ openExternal(url) }`.
+- `contextIsolation: true`, `nodeIntegration: false`, `sandbox: true` — the correct Electron
+  security baseline.
+- Hooks **degrade gracefully to `null` / no-op when `window.desktop` is absent** (e.g. rendered on
+  the web / during SSR). Keep this pattern when extending.
+
+## Server ↔ main
+
+Server code reaches Electron APIs through `nextop-app/server` (see
+[Server-side native access](/2-0-0/docs/server)); Node APIs work directly in the utility process.
+
+See [Runtime behaviour](/2-0-0/docs/runtime) for the boot sequence and crash handling.

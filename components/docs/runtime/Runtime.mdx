@@ -1,0 +1,19 @@
+# Runtime behaviour
+
+## Boot
+
+Single-instance lock → deep-link registration → splash → hidden main window (state restored if
+visible on a current display) → Next server in a utility process → `registerNextOP` → load → show.
+
+## Server process
+
+- Binds `127.0.0.1`.
+- Requires the `x-nextop-token` header (added by the app's session) and a loopback `Host`,
+  otherwise 403. WebSocket upgrades (dev HMR) get the Host check.
+- If it exits, it is restarted on the same port when possible and every window reloads. After 3
+  crashes in a minute the app shows an error and quits. Controlled by `next.restartOnCrash` in
+  [`nextop.config.ts`](/2-0-0/docs/nextop-config).
+
+## Logs
+
+Main-process lines are prefixed `[nextop]`, server lines `[next]`.

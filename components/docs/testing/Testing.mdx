@@ -1,0 +1,19 @@
+# Testing
+
+`nextop-app/testing` lets you test desktop-aware components without Electron.
+
+```ts
+import { installMockDesktop } from 'nextop-app/testing'
+
+const mock = installMockDesktop({ invoke, commands, isMaximized })
+// mock: { calls, emit(channel, ...args), uninstall(), api }
+```
+
+`installMockDesktop` installs a fake `window.desktop` / `window.nextop` and returns:
+
+| Member | |
+|---|---|
+| `calls` | Recorded calls made through the bridge. |
+| `emit(channel, ...args)` | Simulates a main → renderer event. |
+| `uninstall()` | Removes the fake globals. |
+| `api` | The installed fake API. |

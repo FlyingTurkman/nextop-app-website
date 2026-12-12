@@ -20,6 +20,7 @@ export const navGroups: NavGroup[] = [
     label: "Getting Started",
     items: [
       { title: "Introduction", href: "" },
+      { title: "What's new in 2.0", href: "/docs/whats-new", sinceVersionId: 2 },
       { title: "Installation", href: "/how-to-install" },
       { title: "CLI", href: "/docs/cli" },
     ],
@@ -30,6 +31,19 @@ export const navGroups: NavGroup[] = [
       { title: "Architecture", href: "/docs/architecture" },
       { title: "Security Model", href: "/docs/security" },
       { title: "Monorepo Layout", href: "/docs/monorepo" },
+    ],
+  },
+  {
+    label: "App Framework",
+    items: [
+      { title: "nextop.config.ts", href: "/docs/nextop-config", sinceVersionId: 2 },
+      { title: "Commands", href: "/docs/commands", sinceVersionId: 2 },
+      { title: "Server-side Access", href: "/docs/server", sinceVersionId: 2 },
+      { title: "Capabilities", href: "/docs/capabilities", sinceVersionId: 2 },
+      { title: "Runtime", href: "/docs/runtime", sinceVersionId: 2 },
+      { title: "Plugins", href: "/docs/plugins", sinceVersionId: 2 },
+      { title: "Testing", href: "/docs/testing", sinceVersionId: 2 },
+      { title: "Distribution", href: "/docs/distribution", sinceVersionId: 2 },
     ],
   },
   {
@@ -47,6 +61,8 @@ export const navGroups: NavGroup[] = [
       { title: "useTray", href: "/docs/use-tray", sinceVersionId: 1 },
       { title: "useGlobalShortcut", href: "/docs/use-global-shortcut", sinceVersionId: 1 },
       { title: "useStore", href: "/docs/use-store", sinceVersionId: 1 },
+      { title: "useDeepLink", href: "/docs/use-deep-link", sinceVersionId: 2 },
+      { title: "useUpdater", href: "/docs/use-updater", sinceVersionId: 2 },
     ],
   },
   {
@@ -54,6 +70,7 @@ export const navGroups: NavGroup[] = [
     items: [
       { title: "<Link>", href: "/docs/link" },
       { title: "<VirtualList>", href: "/docs/virtual-list" },
+      { title: "<TitleBar>", href: "/docs/title-bar", sinceVersionId: 2 },
     ],
   },
   {

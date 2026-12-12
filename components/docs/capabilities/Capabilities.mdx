@@ -1,0 +1,21 @@
+# Capabilities
+
+Every IPC channel belongs to a group:
+
+`fs`, `shell`, `clipboard`, `notification`, `dialog`, `window`, `menu`, `tray`, `shortcut`,
+`store`, `secure-store`, `external`, `internal-window`, `commands`, `updater`, `deep-link`.
+
+## Window roles
+
+| Role | Windows | Default grant |
+|---|---|---|
+| `main` | The main window. | `'*'` (all groups) |
+| `internal` | Windows opened by `<Link target="_blank">` / `ctx.openWindow`. | `window`, `clipboard`, `notification`, `dialog`, `external` |
+
+A message from a role without the group is rejected in the main process. Configure grants under
+`security.capabilities` in [`nextop.config.ts`](/2-0-0/docs/nextop-config).
+
+## Custom capabilities
+
+Custom capabilities (e.g. `'notes:write'`) gate [commands](/2-0-0/docs/commands) that declare them with
+`capability`. Grant them to a role the same way as built-in groups.

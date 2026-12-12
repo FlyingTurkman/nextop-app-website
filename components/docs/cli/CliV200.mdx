@@ -1,0 +1,39 @@
+# CLI — `nextop`
+
+Provided by the `nextop-app` package (`bin/cli.js`), exposed as the `nextop` binary.
+
+| Command | |
+|---|---|
+| `nextop dev [--no-watch]` | Next HMR, and Electron recompiles/restarts when `electron/` or `nextop.config.ts` change. |
+| `nextop start` | `next build` + run in production mode without packaging. |
+| `nextop build [args]` | Arguments go to electron-builder (`--win --mac --linux`, `--dir`, `--publish always`). Prints a size report. |
+| `nextop doctor` | Node, packages, Electron binary, config, `main` entry, Windows Developer Mode. |
+| `nextop add <pkg>` | Installs a plugin and prints the registration snippet. |
+
+## `nextop dev`
+
+1. Stops only the Electron instance a previous `nextop dev` of **this project** left running (its PID
+   is kept in `node_modules/.cache/nextop/dev.pid`). Other Electron apps are never touched.
+2. Compiles the Electron layer: `tsc -p tsconfig.json`.
+3. Copies `electron/assets/**` → `dist/electron/assets`.
+4. Launches `electron .` with `NODE_ENV=development`, `NEXTOP_RUNTIME=true`.
+
+The Next server runs in dev mode — HMR and fast refresh work. Unless `--no-watch` is passed, changes
+to `electron/` or `nextop.config.ts` recompile and restart Electron.
+
+## `nextop build`
+
+1. Compiles the Electron layer (`tsc`) + copies assets.
+2. `next build` (production `.next` output).
+3. `electron-builder` → distributable package in `release/`. Extra arguments are forwarded to
+   electron-builder.
+
+## Packaging notes
+
+- `asar: false` — Next.js cannot read its files from inside an asar archive.
+- `electron` lives in `devDependencies` (electron-builder requirement); production `node_modules`
+  (including `next`) ship automatically.
+- `next.config.mjs` sets `images.unoptimized: true` — the read-only package can't write the image
+  optimization cache.
+- On Windows, electron-builder's winCodeSign extraction needs symlink privilege → enable
+  **Developer Mode** or run the terminal as **Administrator**. `nextop doctor` checks this for you.

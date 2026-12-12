@@ -1,0 +1,26 @@
+# useDeepLink
+
+Receives deep-link URLs for the schemes listed in `protocols` in
+[`nextop.config.ts`](/2-0-0/docs/nextop-config).
+
+```ts
+useDeepLink((url) => { /* ... */ })
+```
+
+The callback gets every deep-link URL once, including the launch URL. With `singleInstance` (on by
+default), a second launch via a deep link focuses the running app and forwards the URL to it.
+
+```tsx
+'use client'
+import { useDeepLink } from 'nextop-app'
+import { useRouter } from 'next/navigation'
+
+export default function DeepLinkHandler() {
+  const router = useRouter()
+  useDeepLink((url) => {
+    const { pathname } = new URL(url)
+    router.push(pathname)
+  })
+  return null
+}
+```

@@ -1,0 +1,19 @@
+# useUpdater
+
+Auto-update state and controls. Requires `autoUpdate` in [`nextop.config.ts`](/2-0-0/docs/nextop-config),
+`electron-updater`, and a `publish` target. Works in packaged builds only.
+
+```ts
+const { status, version, percent, error, check, install } = useUpdater()
+```
+
+| Member | |
+|---|---|
+| `status` | Current updater state. |
+| `version` | Version of the available update. |
+| `percent` | Download progress. |
+| `error` | Last error, if any. |
+| `check()` | Check for updates. |
+| `install()` | Install the downloaded update. |
+
+`autoUpdate` options: `checkOnStartup`, `autoDownload`, `channel`.

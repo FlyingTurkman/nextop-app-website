@@ -1,0 +1,18 @@
+# Distribution
+
+The template's `package.json → build` includes `electronFuses` (electron-builder ≥ 26), Win/Mac/Linux
+targets, and a GitHub `publish` target.
+
+`.github/workflows/release.yml` builds all three platforms on a `v*` tag and signs and notarizes when
+the `CSC_*` / `APPLE_*` secrets are set.
+
+```bash
+nextop build --win --mac --linux   # arguments go to electron-builder
+nextop build --dir                 # unpacked build, no installer
+nextop build --publish always      # publish to the configured target
+```
+
+Packaged apps are unpacked (`asar: false`). Expect several hundred MB, because Chromium and the
+Next.js runtime ship with the app. `nextop build` prints a size report.
+
+For auto-updates from the published releases, see [`useUpdater`](/2-0-0/docs/use-updater).

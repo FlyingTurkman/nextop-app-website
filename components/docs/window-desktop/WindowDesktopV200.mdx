@@ -1,0 +1,36 @@
+# `window.desktop` Typing
+
+Importing anything from `nextop-app` (or `nextop-app/link`) brings these global typings into scope
+(source: `src/types.ts`, exported as `NextopDesktopApi`, `NextopIpcRenderer`, `NextopBridge`):
+
+```ts
+interface Window {
+  /** Present only inside a NextOP (Electron) window; undefined on the web. */
+  desktop?: {
+    fs?: {
+      readFile: (filePath: string) => Promise<string>
+      writeFile: (filePath: string, content: string) => Promise<boolean>
+    }
+    window?: {
+      minimize(): Promise<void>
+      maximize(): Promise<void>
+      close(): Promise<void>
+      isMaximized(): Promise<boolean>
+    }
+    menu?: { setMenu: (template: unknown[]) => void }
+    ipcRenderer?: {
+      send(channel: string, ...args: unknown[]): void
+      invoke<T = any>(channel: string, ...args: unknown[]): Promise<T>
+      on(channel: string, listener: (...args: any[]) => void): () => void
+    }
+  }
+  nextop?: { openExternal: (url: string) => void }
+}
+```
+
+`desktop` is optional: always use `window.desktop?.…`. If you add a hook that needs a new channel,
+extend the preload allowlist (see [Security model](/2-0-0/docs/security)). For your own native logic, prefer
+typed [commands](/2-0-0/docs/commands) over raw channels.
+
+In tests, `installMockDesktop()` from `nextop-app/testing` installs a fake `window.desktop` /
+`window.nextop` (see [Testing](/2-0-0/docs/testing)).

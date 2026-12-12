@@ -11,6 +11,11 @@ export const versions: Version[] = [
     name: "1.1.1",
     path: "1-1-1",
   },
+  {
+    id: 2,
+    name: "2.0.0",
+    path: "2-0-0",
+  },
 ]
 
 export function getLatestVersion(): Version | undefined {

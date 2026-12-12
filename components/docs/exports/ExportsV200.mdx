@@ -1,0 +1,16 @@
+# Package Subpath Exports
+
+| Import | Provides |
+|--------|----------|
+| `nextop-app` | All renderer hooks (`useFs`, `useWindow`, `useMenu`, `useNotification`, `useShell`, `useClipboard`, `useSecureStore`, `useSocket`, `useDialog`, `useTray`, `useGlobalShortcut`, `useStore`, `useDeepLink`, `useUpdater`) and their types. |
+| `nextop-app/config` | Types for `nextop.config.ts`. See [Configuration](/2-0-0/docs/nextop-config). |
+| `nextop-app/commands` | `defineCommand` and the command types (`CommandContext`, `CommandRegistry`). Main-process side. See [Commands](/2-0-0/docs/commands). |
+| `nextop-app/commands/client` | `createCommandClient`, `hasDesktopCommands`. Renderer side. |
+| `nextop-app/server` | `isNextOPServer`, `desktop`, `openDatabase`, `parseInput`, `createServerCommandClient`. Next server side. |
+| `nextop-app/main` | `registerNextOP`, `NextOPOptions`, `FsOptions`, `ShellOptions`, `FsAccessMode`, `ShellAccessMode`. Main-process only. |
+| `nextop-app/link` | `<Link>` component + `LinkProps`, `InternalWindowOptions`. |
+| `nextop-app/virtual-list` | `<VirtualList>` component. |
+| `nextop-app/title-bar` | `<TitleBar>` component. |
+| `nextop-app/testing` | `installMockDesktop`. |
+
+`peerDependencies`: `next ^16.1.0`, `react >=18`, `react-dom >=18`.

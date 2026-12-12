@@ -1,0 +1,35 @@
+# FAQ / Gotchas
+
+- **Why is the bundle/runtime heavy?** Because a real Next.js server runs inside the app — that's the
+  feature, not a leak. You trade size for full Next.js fidelity.
+- **Can I use API routes / Server Actions?** Yes — they run on the local Next server bound to
+  `127.0.0.1`. Add your own auth to anything sensitive.
+- **Does `next/image` work?** Yes, with `images.unoptimized: true` (set in the template) because the
+  packaged app is read-only.
+- **My custom title-bar buttons show on the web build.** Gate them behind `useWindow().isAvailable`.
+- **`useShell` does nothing.** It's `mode: 'none'` by default. Set `shell.mode` to `'allowed'` (+
+  `allowedCommands`) or `'all'` under `security.shell` in `nextop.config.ts`.
+- **`useSecureStore.setItem` throws.** OS encryption isn't available (e.g. no Linux keyring). Check
+  `isAvailable()` first.
+- **Windows packaging fails on symlink/winCodeSign.** Enable Developer Mode or run the terminal as
+  Administrator.
+- **`useDialog`'s `showOpenDialog`/`showSaveDialog` resolve `null`.** The user cancelled — this is
+  not an error, just check for `null` before using the result.
+- **`useGlobalShortcut`'s `isRegistered` stays `false`.** The accelerator is already reserved by the
+  OS or another app; `globalShortcut.register` returned `false`. Pick a different accelerator.
+- **`useTray` throws "No tray icon".** It uses the app `icon` (`nextop.config.ts` → `icon`, or the
+  `icon` passed to `registerNextOP`); pass `options.icon` with an absolute path to override.
+- **`useStore` vs `useSecureStore`.** `useStore` never encrypts (plaintext JSON on disk) — use it for
+  settings/preferences, not tokens or secrets.
+- **A command rejects with `CommandError`.** The command is unknown, called from a disallowed caller,
+  missing a capability, or its input failed schema validation. Check `callers`, `capability` and
+  the window role's grants in `security.capabilities`.
+- **A hook works in the main window but not in a `target="_blank"` window.** Internal windows only
+  get `window`, `clipboard`, `notification`, `dialog` and `external` by default. Grant more groups
+  in `security.capabilities.internal`.
+- **`openDatabase()` prints an "experimental" warning.** It uses `node:sqlite`; Node prints the
+  warning once. It is expected.
+- **Is something wrong with my setup?** Run `nextop doctor`.
+- **How do I upgrade from 1.x?** See the migration guide (`MIGRATION.md`) in the
+  [repository](https://github.com/FlyingTurkman/nextop-app). The 1.x `registerNextOP` setup still
+  works for custom main processes.

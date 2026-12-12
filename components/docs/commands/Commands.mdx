@@ -1,0 +1,44 @@
+# Commands
+
+Typed native functions that run in the main process. Define them with `defineCommand` from
+`nextop-app/commands` (usually in `electron/commands.ts`) and register them under `commands` in
+[`nextop.config.ts`](/2-0-0/docs/nextop-config).
+
+```ts
+defineCommand({
+  input?: StandardSchema,              // zod ≥3.24, valibot, arktype, … — validated in main
+  capability?: 'notes:write',          // extra capability required (in addition to 'commands')
+  callers?: ['main', 'internal', 'server'],
+  run: (input, ctx: CommandContext<Event>) => Result,   // ctx: { caller, window, emit(event) }
+})
+```
+
+| Field | |
+|---|---|
+| `input` | Any [Standard Schema](https://standardschema.dev) (zod ≥ 3.24, valibot, arktype, …). Validated in the main process. |
+| `capability` | Extra capability the caller needs, in addition to `commands`. See [Capabilities](/2-0-0/docs/capabilities). |
+| `callers` | Who may call it: `main` window, `internal` windows, and/or the `server`. |
+| `run` | The implementation. `ctx` is `{ caller, window, emit(event) }`. |
+
+## Errors
+
+Unknown command, wrong caller, missing capability and invalid input all reject with a
+`CommandError` message. The client gets it as a rejected promise.
+
+## Calling from the renderer
+
+```ts
+import { createCommandClient, hasDesktopCommands } from 'nextop-app/commands/client'
+import type { commands } from '@/electron/commands'
+
+const api = createCommandClient<typeof commands>()
+```
+
+- `api.name(input)` returns a `Promise<Result>`.
+- `api.name.stream(input, onEvent)` also delivers every `ctx.emit`.
+- `hasDesktopCommands()` is `false` on the web.
+
+## Calling from the server
+
+`createServerCommandClient<typeof commands>()` from `nextop-app/server` calls commands from Server
+Components, Route Handlers and Server Actions. The caller is `'server'`; there is no streaming.

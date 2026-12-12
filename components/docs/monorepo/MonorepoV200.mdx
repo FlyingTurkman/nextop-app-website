@@ -1,0 +1,25 @@
+# Monorepo / Package Layout
+
+npm workspaces monorepo. Two published packages plus a live test app.
+
+| Path | Package | Role |
+|------|---------|------|
+| `packages/create-nextop-app` | `create-nextop-app` | CLI that scaffolds a project via `npx create-nextop-app` |
+| `packages/nextop-app` | `nextop-app` | Runtime library (hooks + main-process IPC) and the `nextop` CLI |
+| `test/` | — | Live example copy of the scaffolded template (uses a linked `nextop-app`) |
+
+`packages/create-nextop-app/templates/default/` is the template the CLI copies.
+
+## Scaffolded project layout (2.0)
+
+```text
+nextop.config.ts        ← the app's description (window, security, commands, plugins, …)
+electron/main.ts        ← createApp(config) — nothing else
+electron/commands.ts    ← your typed native commands (optional)
+electron/assets/        ← icons
+app/                    ← Next.js App Router
+```
+
+**Stack of a freshly scaffolded app:** Next.js 16, React 19, Tailwind CSS v4, Electron 39,
+TypeScript 5. Packaging uses electron-builder (≥ 26 for `electronFuses`, see
+[Distribution](/2-0-0/docs/distribution)).

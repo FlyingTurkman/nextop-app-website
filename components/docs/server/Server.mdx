@@ -1,0 +1,24 @@
+# Server-side native access
+
+The Next server runs in an Electron **utility process**. Node APIs work directly. Electron APIs go
+through the main process via `nextop-app/server`:
+
+| API | |
+|---|---|
+| `isNextOPServer()` | `true` inside the NextOP server process (`false` in plain `next dev`/web). |
+| `desktop.app.getVersion()`, `desktop.app.getPath(name)` | |
+| `desktop.clipboard.readText()` / `.writeText(text)` | |
+| `desktop.notification.show({ title, body })` | |
+| `desktop.dialog.showOpenDialog / showSaveDialog / showMessageBox` | Parented to the main window. |
+| `desktop.shell.openExternal(url)` | Subject to `externalProtocols`. |
+| `desktop.window.focusMain()` | |
+| `openDatabase(fileName = 'app.db')` | `node:sqlite` `DatabaseSync` in `userData` (no native module). Node prints an "experimental" warning once. |
+| `parseInput(schema, value)` | Standard Schema validation for Server Action input. |
+| `createServerCommandClient<typeof commands>()` | Calls your [commands](/2-0-0/docs/commands) with caller `'server'` (no streaming). |
+
+## Server Actions and window capabilities
+
+Server Actions are HTTP endpoints. They are protected by the per-launch token (see
+[Runtime](/2-0-0/docs/runtime)), but they don't know which window called them, so window
+[capabilities](/2-0-0/docs/capabilities) don't apply to them. Put window-sensitive logic in
+[commands](/2-0-0/docs/commands).

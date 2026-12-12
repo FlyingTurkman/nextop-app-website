@@ -1,0 +1,27 @@
+# `<VirtualList>`
+
+```tsx
+import VirtualList from 'nextop-app/virtual-list'
+```
+
+Renders long lists without mounting every row. Two modes:
+
+- **Fixed row height (`itemHeight`)** — real windowing: only the visible rows (plus `overscan`) are
+  in the DOM. The component itself scrolls, so give it a height.
+- **Variable height (no `itemHeight`)** — off-screen rows are swapped for placeholders sized to their
+  last measured height (`estimatedItemHeight` before first measurement), so scrolling doesn't jump.
+
+| Prop | Type | Default | |
+|------|------|---------|-|
+| `itemHeight` | `number` | — | Enables fixed-height windowing. |
+| `overscan` | `number` | `5` | Extra rows above/below the viewport (fixed mode). |
+| `estimatedItemHeight` | `number` | `40` | Placeholder height for unmeasured rows (variable mode). |
+
+Plus all `HTMLDivElement` attributes.
+
+```tsx
+// 10,000 rows, ~20 in the DOM
+<VirtualList itemHeight={32} style={{ height: 480 }}>
+  {items.map((item) => <Row key={item.id} {...item} />)}
+</VirtualList>
+```

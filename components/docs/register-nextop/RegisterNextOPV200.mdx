@@ -1,0 +1,91 @@
+# registerNextOP
+
+> In 2.0, `createApp(config)` calls `registerNextOP` for you — configure it through
+> [`nextop.config.ts`](/2-0-0/docs/nextop-config). Use `registerNextOP` directly only when you keep a custom
+> main process (the 1.x setup, still supported).
+
+Import from the `nextop-app/main` subpath and call it inside `app.whenReady()`, **after** the
+`BrowserWindow` is created and the Next server has started (so the real port is known), and
+**before** `loadURL`.
+
+```ts
+// electron/main.ts
+import { app, BrowserWindow } from "electron"
+import path from "path"
+import { randomBytes } from "crypto"
+import { startNextServer } from "./startNext"
+import { registerNextOP } from "nextop-app/main"
+
+const preloadPath = path.join(__dirname, "preload.js")
+const iconPath = path.join(__dirname, "assets", "favicon.ico")
+const serverToken = randomBytes(32).toString("hex")
+
+let mainWindow: BrowserWindow | null = null
+
+app.whenReady().then(async () => {
+  mainWindow = new BrowserWindow({
+    width: 1200,
+    height: 800,
+    show: false,
+    backgroundColor: "#0a0a0a",
+    icon: iconPath,
+    webPreferences: {
+      preload: preloadPath,
+      contextIsolation: true,
+      nodeIntegration: false,
+      sandbox: true,
+    },
+  })
+
+  mainWindow.once("ready-to-show", () => mainWindow?.show())
+
+  const dev = !app.isPackaged
+  const nextServer = await startNextServer(dev ? process.cwd() : app.getAppPath(), dev, { token: serverToken })
+  const appOrigin = `http://127.0.0.1:${nextServer.port}`
+
+  registerNextOP(mainWindow, {
+    appOrigin,
+    serverToken,
+    preload: preloadPath,
+    icon: iconPath,
+    fs:    { mode: "allowed", allowedRoots: [app.getPath("userData")] },
+    shell: { mode: "none", allowedCommands: [], requireConsent: true },
+  })
+
+  await mainWindow.loadURL(appOrigin)
+})
+```
+
+## Signature
+
+```ts
+function registerNextOP(mainWindow: BrowserWindow | null, options?: NextOPOptions): NextOPHandle
+type NextOPHandle = { dispose(): void }
+```
+
+It registers every `ipcMain` handler the hooks rely on, and attaches navigation guards to the main
+window and to every future `web-contents-created`. Calling it again (e.g. after re-creating the
+main window) first disposes the previous registration, so handlers are never registered twice.
+
+## `NextOPOptions`
+
+```ts
+type NextOPOptions = {
+  appOrigin?: string            // exact origin of the Next server, e.g. "http://127.0.0.1:3000" (strongly recommended)
+  serverToken?: string          // sent as `x-nextop-token` on requests to appOrigin (requires appOrigin)
+  preload?: string              // preload for internal windows (without it they have no window.desktop)
+  icon?: string                 // icon for internal windows + default tray icon
+  externalProtocols?: string[]  // default: ['https:', 'http:', 'mailto:']
+  fs?: {
+    mode?: 'all' | 'allowed' | 'none'   // default: 'allowed'
+    allowedRoots?: string[]             // used when mode === 'allowed'
+  }
+  shell?: {
+    mode?: 'all' | 'allowed' | 'none'   // default: 'none'
+    allowedCommands?: string[]          // used when mode === 'allowed'
+    requireConsent?: boolean            // default: true
+  }
+}
+```
+
+See [Security model](/2-0-0/docs/security) for the full semantics.

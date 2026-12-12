@@ -1,0 +1,29 @@
+# `nextop.config.ts`
+
+The app's description. Types come from `nextop-app/config`; `electron/main.ts` passes the config to
+`createApp(config)`.
+
+| Key | Type | Default | |
+|---|---|---|---|
+| `appName` | `string` | Electron app name | Splash text, default window title. |
+| `icon` | `string` | — | Path relative to the project root. |
+| `window` | `{ width, height, minWidth, minHeight, title, backgroundColor, frame, titleBarStyle, autoHideMenuBar, rememberState }` | 1200×800, `rememberState: true` | Main window. |
+| `splash` | `boolean \| { html, width, height }` | on in production | Shown while the Next server starts. |
+| `singleInstance` | `boolean` | `true` | A second launch focuses the running app (and forwards deep links). |
+| `protocols` | `string[]` | `[]` | Deep-link schemes → [`useDeepLink`](/2-0-0/docs/use-deep-link). |
+| `security.fs` | `{ mode, allowedRoots }` | `allowed`, `['userData']` | Roots: Electron path names (`userData`, `documents`, …) or paths. |
+| `security.shell` | `{ mode, allowedCommands, requireConsent }` | `none` | See [Security model](/2-0-0/docs/security). |
+| `security.capabilities` | `{ main?, internal? }` | `main: '*'`, `internal: [window, clipboard, notification, dialog, external]` | API groups per window role. See [Capabilities](/2-0-0/docs/capabilities). |
+| `security.permissions` | `string[]` | `['clipboard-sanitized-write', 'fullscreen']` | Chromium permissions granted to the app origin; everything else denied. |
+| `security.externalProtocols` | `string[]` | `['https:', 'http:', 'mailto:']` | |
+| `commands` | `CommandRegistry` | `{}` | See [Commands](/2-0-0/docs/commands). |
+| `plugins` | `NextOPPlugin[]` | `[]` | See [Plugins](/2-0-0/docs/plugins). |
+| `autoUpdate` | `boolean \| { checkOnStartup, autoDownload, channel }` | off | Needs `electron-updater` + a `publish` target. Packaged builds only. See [`useUpdater`](/2-0-0/docs/use-updater). |
+| `next` | `{ preferredPort, restartOnCrash }` | `3000`, `true` | |
+| `onReady` | `(ctx) => void` | — | `ctx: { config, appOrigin, mainWindow, dev, openWindow(path, opts), extendIpc(fn) }`. |
+
+## `onReady`
+
+Runs once the app is up. `ctx.openWindow(path, opts)` opens an internal window on the app origin,
+and `ctx.extendIpc(fn)` lets you register extra IPC handlers. For most native logic, prefer
+[commands](/2-0-0/docs/commands).
